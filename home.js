@@ -62,6 +62,11 @@ document.getElementById('add-money-btn').addEventListener('click', function (eve
 
     const amount = getInputValueNum('add-amount')
 
+    if(amount <= 0){
+        alert('invalid amount')
+        return;
+    }
+
     const pin = getInputValueNum('add-pin')
      const availableBalance = parseInt(document.getElementById('available-balance').innerText)
 
@@ -95,6 +100,11 @@ document.getElementById('withdraw-money').addEventListener('click', function (ev
     const amount2 = parseInt(document.getElementById('amount2').value)
     const pinNum = parseInt(document.getElementById('add-pin2').value)
     const availableBalance = parseInt(document.getElementById('available-balance').innerText)
+
+    if(amount2<=0 || amount2> availableBalance ){
+        alert('invalid amount')
+        return;
+    }
 
     console.log(agentNum, amount2, pinNum)
 
